@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "User journal reflection entry with multi-turn conversation and synthesis insights",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "mood": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "messages": { "type": "array" },
+        "summary": { "type": "string", "maxLength": 5000 },
+        "keyTakeaways": { "type": "array" },
+        "actionItems": { "type": "array" },
+        "structuredSummary": { "type": "object" },
+        "suggestedNextQuestions": { "type": "array" },
+        "tags": { "type": "array" }
+      },
+      "required": ["id", "userId", "title", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/entries/{entryId}": {
+      "schema": "JournalEntry",
+      "description": "Private, owner-isolated journal reflections"
+    }
+  }
+}
